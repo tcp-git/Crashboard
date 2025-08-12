@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Pixel-perfect Dashboard</title>
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="dashboard">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Dashboard</span>
+      <span class="sidebar-version">v.01</span>
+    </div>
+    <nav>
+      <a href="#" class="menu-item"><span class="icon">&#128201;</span> Dashboard</a>
+      <a href="product.html" class="menu-item"><span class="icon">&#128203;</span> Product</a>
+      <a href="#" class="menu-item active"><span class="icon">&#128100;</span> Customers</a>
+      <a href="#" class="menu-item"><span class="icon">&#128176;</span> Income</a>
+      <a href="#" class="menu-item"><span class="icon">&#128640;</span> Promote</a>
+      <a href="#" class="menu-item"><span class="icon">&#10067;</span> Help</a>
+    </nav>
+  </aside>
+  <main>
+    <header class="main-header">
+      Hello Evano <span class="wave">👋</span>,
+    </header>
+    <section class="overview-cards">
+      <div class="card">
+        <div class="card-title">Total Customers</div>
+        <div class="card-value">5,423</div>
+        <div class="card-info up">
+          <span>&uarr; 16% this month</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Members</div>
+        <div class="card-value">1,893</div>
+        <div class="card-info down">
+          <span>&uarr; 1% this month</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Active Now</div>
+        <div class="card-value">189</div>
+        <div class="card-avatars">
+          <img src="https://randomuser.me/api/portraits/women/12.jpg" class="avatar">
+          <img src="https://randomuser.me/api/portraits/men/2.jpg" class="avatar">
+          <img src="https://randomuser.me/api/portraits/women/22.jpg" class="avatar">
+          <img src="https://randomuser.me/api/portraits/men/5.jpg" class="avatar">
+          <img src="https://randomuser.me/api/portraits/women/15.jpg" class="avatar">
+        </div>
+      </div>
+    </section>
+    <section class="customer-table">
+      <div class="table-header">
+        <span class="table-title">All Customers</span>
+        <span class="active-members">Active Members</span>
+        <input type="text" placeholder="Search" class="table-search"/>
+        <select class="table-sort">
+          <option>Newest</option>
+          <option>Oldest</option>
+          <option>Name (A-Z)</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Customer Name</th>
+            <th>Company</th>
+            <th>Phone Number</th>
+            <th>Email</th>
+            <th>Country</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Jane Cooper</td>
+            <td>Microsoft</td>
+            <td>(225) 555-0118</td>
+            <td>jane@microsoft.com</td>
+            <td>United States</td>
+            <td><span class="status active">Active</span></td>
+          </tr>
+          <tr>
+            <td>Floyd Miles</td>
+            <td>Yahoo</td>
+            <td>(205) 555-0100</td>
+            <td>floyd@yahoo.com</td>
+            <td>Kiribati</td>
+            <td><span class="status inactive">Inactive</span></td>
+          </tr>
+          <tr>
+            <td>Ronald Richards</td>
+            <td>Adobe</td>
+            <td>(302) 555-0107</td>
+            <td>ronald@adobe.com</td>
+            <td>Israel</td>
+            <td><span class="status inactive">Inactive</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+<!-- Javascript -->
+<script src="app.js"></script>
+</body>
+</html>

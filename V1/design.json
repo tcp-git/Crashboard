@@ -1,0 +1,56 @@
+{
+  "colors": {
+    "pageGradientStart": "#F7FBFF",
+    "pageGradientEnd": "#FFFFFF",
+    "sidebarBg": "#FFFFFF",
+    "sidebarBorder": "#EEF3FF",
+    "sidebarIcon": "#9AA3B2",
+    "sidebarText": "#1F2A37",
+    "sidebarActive": "#5B2BFF",
+    "sidebarActiveText": "#FFFFFF",
+    "primary": "#5B2BFF",
+    "textPrimary": "#0F1724",
+    "textSecondary": "#8B94A1",
+    "cardSurface": "#F2F7FF",
+    "cardBg": "#FFFFFF",
+    "statIconBgGreen": "#EAFBF2",
+    "statIconGreen": "#00B87C",
+    "accentGreen": "#00B87C",
+    "danger": "#FF6B6B",
+    "tableHeaderBg": "#FAFCFF",
+    "divider": "#EEF2F7"
+  },
+  "typography": {
+    "fontFamily": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
+    "sizes": {
+      "h1": "1.75rem",
+      "h2": "1.125rem",
+      "statValue": "2.25rem",
+      "body": "1rem",
+      "small": "0.875rem"
+    },
+    "weights": {
+      "normal": 400,
+      "semibold": 600,
+      "bold": 700
+    }
+  },
+  "spacing": {
+    "xs": "6px",
+    "sm": "10px",
+    "md": "16px",
+    "lg": "24px",
+    "xl": "32px",
+    "xxl": "48px"
+  },
+  "radius": {
+    "sm": "6px",
+    "md": "12px",
+    "lg": "18px",
+    "pill": "28px"
+  },
+  "shadows": {
+    "card": "0 10px 30px rgba(15,23,36,0.06)",
+    "soft": "0 6px 18px rgba(11,23,36,0.05)"
+  }
+}

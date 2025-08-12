@@ -1,0 +1,32 @@
+{
+  "colors": {
+    "primary": "#6246ea",
+    "background": "#f8f9fd",
+    "card": "#fff",
+    "success": "#00c98d",
+    "danger": "#ff6a6a",
+    "inactive": "#ececec",
+    "sidebarText": "#212121",
+    "sidebarMuted": "#888888",
+    "tableHeader": "#888888"
+  },
+  "font": {
+    "family": "Montserrat, Arial, sans-serif",
+    "size": {
+      "header": "1.5rem",
+      "body": "1rem",
+      "caption": "0.9rem"
+    },
+    "weight": {
+      "normal": 400,
+      "bold": 700
+    }
+  },
+  "spacing": {
+    "padding": "24px",
+    "margin": "16px",
+    "gap": "18px"
+  },
+  "borderRadius": "14px",
+  "shadow": "0 4px 24px 0 rgba(49,95,208,0.05)"
+}

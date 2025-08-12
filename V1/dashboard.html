@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard Example (updated)</title>
+
+  <!-- ใช้ฟอนต์ Inter (ถ้าต้องการ offline ให้เปลี่ยนเป็น system font) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style id="design-vars"></style>
+
+  <style>
+    /* Layout base */
+    :root {
+      --app-max-width: 1280px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-family, Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: linear-gradient(180deg, var(--color-pageGradientStart) 0%, var(--color-pageGradientEnd) 100%);
+      color: var(--color-textPrimary);
+    }
+
+    .wrap {
+      max-width: var(--app-max-width);
+      margin: 28px auto;
+      display: flex;
+      gap: 24px;
+      padding: 0 20px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: var(--color-sidebarBg);
+      border-right: 1px solid var(--color-sidebarBorder);
+      padding: 24px;
+      border-radius: 14px;
+      height: calc(100vh - 56px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .brand {
+      font-size: var(--font-size-h2);
+      font-weight: 700;
+      color: var(--color-sidebarText);
+      margin-bottom: 18px;
+    }
+    .nav {
+      display:flex; flex-direction:column; gap:8px; margin-top:8px;
+    }
+    .nav a {
+      display:flex; align-items:center; gap:12px;
+      padding:10px 12px;
+      color: var(--color-sidebarText);
+      text-decoration:none;
+      border-radius: var(--radius-sm);
+      font-weight:600;
+      font-size: var(--font-size-body);
+      transition: background .15s;
+    }
+    .nav a .icon {
+      width:20px; height:20px; display:inline-block; border-radius:6px; background:transparent;
+      color:var(--color-sidebarIcon);
+    }
+    .nav a:hover { background:var(--color-cardSurface); }
+    .nav a.active {
+      background: linear-gradient(90deg, var(--color-sidebarActive) 0%, var(--color-primary) 100%);
+      color: var(--sidebarActiveText, #fff);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Main area */
+    .main {
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .topbar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .greeting {
+      font-size: var(--font-size-h1);
+      font-weight:700;
+    }
+    .top-actions {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .search {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      background: var(--color-cardBg);
+      padding:8px 12px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-soft);
+      border:1px solid var(--color-divider);
+    }
+    .search input {
+      border:0; outline:none; font-size:var(--font-size-body); background:transparent;
+    }
+
+    /* Stats row */
+    .stats {
+      display:flex;
+      gap:18px;
+    }
+    .stat-card {
+      flex:1;
+      display:flex;
+      align-items:center;
+      gap:16px;
+      background: var(--color-cardBg);
+      padding:18px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      border: 1px solid transparent;
+    }
+    .stat-icon {
+      width:64px; height:64px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700;
+    }
+    .stat-body .stat-label { font-size: var(--font-size-small); color:var(--color-textSecondary); display:block; margin-bottom:6px;}
+    .stat-body .stat-value { font-size: var(--font-size-statValue); font-weight:700; color:var(--color-textPrimary); line-height:1; }
+
+    /* table container */
+    .panel {
+      margin-top:8px;
+      background: var(--color-cardBg);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid transparent;
+    }
+    .panel-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+    .panel-title { font-size: var(--font-size-h2); font-weight:700; }
+    .subtitle-link { color: var(--color-accentGreen); font-weight:600; margin-left:12px; font-size: var(--font-size-small); }
+
+    table {
+      width:100%;
+      border-collapse:collapse;
+      font-size: var(--font-size-body);
+    }
+    thead th {
+      text-align:left;
+      padding:12px 10px;
+      color: var(--color-textSecondary);
+      font-weight:600;
+      background: var(--color-tableHeaderBg);
+      border-top-left-radius:8px;
+      border-top-right-radius:8px;
+    }
+    tbody td {
+      padding:18px 10px;
+      border-bottom:1px solid var(--color-divider);
+      color:var(--color-textPrimary);
+    }
+    .status-badge {
+      padding:6px 10px;
+      border-radius: 10px;
+      font-weight:600;
+      font-size: var(--font-size-small);
+      display:inline-block;
+    }
+    .status-active { background: var(--color-statIconBgGreen); color: var(--color-statIconGreen); border: 1px solid rgba(0,184,124,0.12); }
+    .status-inactive { background: rgba(255,107,107,0.12); color: var(--color-danger); border:1px solid rgba(255,107,107,0.15); }
+
+    /* small responsive */
+    @media (max-width: 980px) {
+      .wrap { flex-direction:column; padding: 12px; }
+      .sidebar { width:100%; height:auto; flex-direction:row; gap:12px; padding:12px; overflow:auto; border-radius:10px;}
+      .stats { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <aside class="sidebar">
+    <div class="brand">Dashboard</div>
+    <nav class="nav">
+      <a href="#" class="active"><span class="icon">■</span> Overview</a>
+      <a href="#"><span class="icon">👥</span> Customers</a>
+      <a href="#"><span class="icon">💰</span> Income</a>
+      <a href="#"><span class="icon">⬆️</span> Promote</a>
+      <a href="#"><span class="icon">❓</span> Help</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="greeting">Hello, Evano 👋</div>
+        <div style="color:var(--color-textSecondary); font-size:var(--font-size-small); margin-top:4px;">Overview & statistics</div>
+      </div>
+
+      <div class="top-actions">
+        <div class="search" role="search" aria-label="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#9AA3B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="#9AA3B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input placeholder="Search" />
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--color-statIconBgGreen); color:var(--color-statIconGreen);">
+          <!-- icon placeholder -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 12a5 5 0 100-10 5 5 0 000 10z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 21a8 8 0 10-18 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </div>
+        <div class="stat-body">
+          <div class="stat-label">Total Customers</div>
+          <div class="stat-value">5,423</div>
+          <div style="color:var(--color-accentGreen); font-size:var(--font-size-small); margin-top:6px;">▲ 16% this month</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--color-cardSurface); color:var(--color-primary);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 12a5 5 0 100-10 5 5 0 000 10z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </div>
+        <div class="stat-body">
+          <div class="stat-label">Members</div>
+          <div class="stat-value">1,893</div>
+          <div style="color:#E33E66; font-size:var(--font-size-small); margin-top:6px;">▲ 1% this month</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--color-cardSurface); color:var(--color-primary); border-radius:12px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"></rect></svg>
+        </div>
+        <div class="stat-body" style="flex:1; display:flex; flex-direction:column;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div class="stat-label">Active Now</div>
+              <div class="stat-value">189</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <!-- avatars small circles -->
+              <div style="width:28px;height:28px;border-radius:50%;background:#FFD9E8;border:2px solid #fff"></div>
+              <div style="width:28px;height:28px;border-radius:50%;background:#DDEBFF;border:2px solid #fff"></div>
+              <div style="width:28px;height:28px;border-radius:50%;background:#E9FBEF;border:2px solid #fff"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="panel-title">All Customers</span>
+          <a class="subtitle-link" href="#">Active Members</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="color:var(--color-textSecondary); font-size:var(--font-size-small);">Sort by</div>
+          <select style="padding:8px 12px; border-radius:10px; border:1px solid var(--color-divider); background:var(--color-cardBg)">
+            <option>Newest</option>
+            <option>Oldest</option>
+          </select>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Customer Name</th>
+            <th>Company</th>
+            <th>Phone Number</th>
+            <th>Email</th>
+            <th>Country</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Jane Cooper</td>
+            <td>Microsoft</td>
+            <td>(225) 555-0118</td>
+            <td>jane@microsoft.com</td>
+            <td>United States</td>
+            <td><span class="status-badge status-active">Active</span></td>
+          </tr>
+          <tr>
+            <td>Floyd Miles</td>
+            <td>Yahoo</td>
+            <td>(205) 555-0100</td>
+            <td>floyd@yahoo.com</td>
+            <td>Kiribati</td>
+            <td><span class="status-badge status-inactive">Inactive</span></td>
+          </tr>
+          <tr>
+            <td>Ronald Richards</td>
+            <td>Adobe</td>
+            <td>(302) 555-0107</td>
+            <td>ronald@adobe.com</td>
+            <td>Israel</td>
+            <td><span class="status-badge status-inactive">Inactive</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // embedded JSON (หรือจะเก็บไฟล์ design.json แยกก็ได้)
+  const design = {
+    "colors": {
+      "pageGradientStart": "#F7FBFF",
+      "pageGradientEnd": "#FFFFFF",
+      "sidebarBg": "#FFFFFF",
+      "sidebarBorder": "#EEF3FF",
+      "sidebarIcon": "#9AA3B2",
+      "sidebarText": "#1F2A37",
+      "sidebarActive": "#5B2BFF",
+      "sidebarActiveText": "#FFFFFF",
+      "primary": "#5B2BFF",
+      "textPrimary": "#0F1724",
+      "textSecondary": "#8B94A1",
+      "cardSurface": "#F2F7FF",
+      "cardBg": "#FFFFFF",
+      "statIconBgGreen": "#EAFBF2",
+      "statIconGreen": "#00B87C",
+      "accentGreen": "#00B87C",
+      "danger": "#FF6B6B",
+      "tableHeaderBg": "#FAFCFF",
+      "divider": "#EEF2F7"
+    },
+    "typography": {
+      "fontFamily": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
+      "sizes": {
+        "h1": "1.75rem",
+        "h2": "1.125rem",
+        "statValue": "2.25rem",
+        "body": "1rem",
+        "small": "0.875rem"
+      }
+    },
+    "spacing": { "xs":"6px","sm":"10px","md":"16px","lg":"24px","xl":"32px","xxl":"48px" },
+    "radius": { "sm":"6px","md":"12px","lg":"18px","pill":"28px" },
+    "shadows": { "card":"0 10px 30px rgba(15,23,36,0.06)","soft":"0 6px 18px rgba(11,23,36,0.05)" }
+  };
+
+  // สร้าง CSS variables
+  const rootVars = [];
+  const c = design.colors;
+  rootVars.push(`--color-pageGradientStart: ${c.pageGradientStart}`);
+  rootVars.push(`--color-pageGradientEnd: ${c.pageGradientEnd}`);
+  rootVars.push(`--color-sidebarBg: ${c.sidebarBg}`);
+  rootVars.push(`--color-sidebarBorder: ${c.sidebarBorder}`);
+  rootVars.push(`--color-sidebarIcon: ${c.sidebarIcon}`);
+  rootVars.push(`--color-sidebarText: ${c.sidebarText}`);
+  rootVars.push(`--color-sidebarActive: ${c.sidebarActive}`);
+  rootVars.push(`--sidebarActiveText: ${c.sidebarActiveText}`);
+  rootVars.push(`--color-primary: ${c.primary}`);
+  rootVars.push(`--color-textPrimary: ${c.textPrimary}`);
+  rootVars.push(`--color-textSecondary: ${c.textSecondary}`);
+  rootVars.push(`--color-cardSurface: ${c.cardSurface}`);
+  rootVars.push(`--color-cardBg: ${c.cardBg}`);
+  rootVars.push(`--color-statIconBgGreen: ${c.statIconBgGreen}`);
+  rootVars.push(`--color-statIconGreen: ${c.statIconGreen}`);
+  rootVars.push(`--color-accentGreen: ${c.accentGreen}`);
+  rootVars.push(`--color-danger: ${c.danger}`);
+  rootVars.push(`--color-tableHeaderBg: ${c.tableHeaderBg}`);
+  rootVars.push(`--color-divider: ${c.divider}`);
+  const t = design.typography;
+  rootVars.push(`--font-family: ${t.fontFamily}`);
+  rootVars.push(`--font-size-h1: ${t.sizes.h1}`);
+  rootVars.push(`--font-size-h2: ${t.sizes.h2}`);
+  rootVars.push(`--font-size-statValue: ${t.sizes.statValue}`);
+  rootVars.push(`--font-size-body: ${t.sizes.body}`);
+  rootVars.push(`--font-size-small: ${t.sizes.small}`);
+  const s = design.spacing;
+  rootVars.push(`--spacing-xs: ${s.xs}`);
+  rootVars.push(`--spacing-sm: ${s.sm}`);
+  rootVars.push(`--spacing-md: ${s.md}`);
+  rootVars.push(`--spacing-lg: ${s.lg}`);
+  rootVars.push(`--spacing-xl: ${s.xl}`);
+  const r = design.radius;
+  rootVars.push(`--radius-sm: ${r.sm}`);
+  rootVars.push(`--radius-md: ${r.md}`);
+  rootVars.push(`--radius-lg: ${r.lg}`);
+  rootVars.push(`--radius-pill: ${r.pill}`);
+  const sh = design.shadows;
+  rootVars.push(`--shadow-card: ${sh.card}`);
+  rootVars.push(`--shadow-soft: ${sh.soft}`);
+
+  document.getElementById('design-vars').innerHTML = `:root{ ${rootVars.join('; ')} }`;
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Insert Product - Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- Font ใช้ Montserrat แบบเดียวกับ index -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="dashboard">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Dashboard</span>
+      <span class="sidebar-version">v.01</span>
+    </div>
+    <nav>
+      <a href="index.html" class="menu-item"><span class="icon">&#128201;</span> Dashboard</a>
+      <a href="product.html" class="menu-item"><span class="icon">&#128203;</span> Product</a>
+      <a href="insert-product.html" class="menu-item active"><span class="icon">&#10010;</span> Insert Product</a>
+      <a href="#" class="menu-item"><span class="icon">&#128100;</span> Customers</a>
+      <a href="#" class="menu-item"><span class="icon">&#128176;</span> Income</a>
+      <a href="#" class="menu-item"><span class="icon">&#128640;</span> Promote</a>
+      <a href="#" class="menu-item"><span class="icon">&#10067;</span> Help</a>
+    </nav>
+  </aside>
+  <main>
+    <header class="main-header">
+      Insert / Add Product
+      <a href="product.html"
+         style="float:right;font-size:1rem;color:#6246ea;text-decoration:underline;font-weight:500;margin-right:30px;">
+        &#8592; Back to Product List
+      </a>
+    </header>
+    <section class="overview-cards" style="margin-bottom:0;">
+      <div class="card">
+        <div class="card-title">แบบฟอร์มเพิ่มสินค้าใหม่</div>
+        <div class="card-value" style="font-size:1.1rem;font-weight:500;color:#888;">สำหรับการบริหารจัดการคลังสินค้า</div>
+      </div>
+    </section>
+    <section class="insert-product-form" style="max-width:600px;background:#fff;margin:44px 44px 0 44px;border-radius:14px;box-shadow:0 4px 24px 0 rgba(49,95,208,0.05);padding:34px 36px;">
+      <form id="productForm">
+        <!-- ชื่อสินค้า -->
+        <label for="productName" class="form-label">ชื่อสินค้า (Product Name)</label>
+        <input type="text" id="productName" name="productName" required class="form-control" placeholder="เช่น Xiaomi Pad 5" autocomplete="off"/>
+        <div class="form-note">* ฟิลด์ข้อความธรรมดา</div>
+        <!-- รหัส SKU -->
+        <label for="sku" class="form-label">รหัสสินค้า (SKU)</label>
+        <input type="text" id="sku" name="sku" required class="form-control" placeholder="เช่น PD12345" autocomplete="off"/>
+        <div class="form-note">* รหัสเฉพาะ ไม่ควรซ้ำ</div>
+        <!-- รายละเอียด -->
+        <label for="description" class="form-label">รายละเอียดสินค้า (Description)</label>
+        <textarea id="description" name="description" class="form-control" rows="3" placeholder="รายละเอียดสินค้า..."></textarea>
+        <div class="form-note">* พิมพ์ข้อความยาวหลายบรรทัด</div>
+        <!-- หมวดหมู่ -->
+        <label for="category" class="form-label">ประเภทสินค้า (Category)</label>
+        <select id="category" name="category" class="form-control">
+          <option value="">-- กรุณาเลือกประเภท --</option>
+          <option value="Laptop">Laptop</option>
+          <option value="Accessory">Accessory</option>
+          <option value="Monitor">Monitor</option>
+          <option value="Smartphone">Smartphone</option>
+          <option value="Tablet">Tablet</option>
+          <option value="Headphone">Headphone</option>
+          <option value="Other">Other</option>
+        </select>
+        <div class="form-note">* เลือกจากหมวดหมู่ที่มีอยู่</div>
+        <!-- ราคา -->
+        <label for="price" class="form-label">ราคา (Price)</label>
+        <input type="number" id="price" name="price" min="0" step="0.01" required class="form-control" placeholder="0.00"/>
+        <div class="form-note">* ค่าราคาที่อนุญาตทศนิยมได้</div>
+        <!-- จำนวนสินค้า -->
+        <label for="stock" class="form-label">จำนวนสินค้าในสต็อก (Stock Quantity)</label>
+        <input type="number" id="stock" name="stock" min="0" step="1" required class="form-control" placeholder="จำนวนสินค้า"/>
+        <div class="form-note">* จำนวนเต็ม เช่น 0, 1, 2 ...</div>
+        <!-- อัปโหลดภาพ -->
+        <label for="productImage" class="form-label">รูปภาพสินค้า (Product Image)</label>
+        <input type="file" id="productImage" name="productImage" class="form-control" accept="image/*"/>
+        <div class="form-note">* อัปโหลดรูปภาพสินค้า</div>
+        <!-- วันที่ -->
+        <label for="dateAdded" class="form-label">วันที่เพิ่มสินค้า (Date Added)</label>
+        <input type="date" id="dateAdded" name="dateAdded" class="form-control"/>
+        <div class="form-note">* เลือกวันที่ หรืออาจเป็นวันปัจจุบันอัตโนมัติ</div>
+        <!-- สถานะ -->
+        <label for="status" class="form-label">สถานะสินค้า (Status)</label>
+        <select id="status" name="status" class="form-control">
+          <option value="active">Active (เปิดใช้งาน)</option>
+          <option value="inactive">Inactive (ปิดใช้งาน)</option>
+        </select>
+        <div class="form-note">* เปิดใช้งาน / ปิดใช้งาน</div>
+        <!-- Submit Btn -->
+        <button type="submit" class="btn-primary" style="margin-top:18px;width:100%;">บันทึกสินค้า</button>
+      </form>
+      <div id="insertResult" style="margin-top:26px;color:#00c98d;font-weight:500;display:none;">
+        เพิ่มข้อมูลสินค้าเรียบร้อยแล้ว!
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+<script>
+document.getElementById('productForm').onsubmit = function(e) {
+  e.preventDefault();
+  document.getElementById('insertResult').style.display = 'block';
+  setTimeout(()=>{ document.getElementById('insertResult').style.display = 'none'; },2500);
+  this.reset();
+};
+</script>
+</body>
+</html>

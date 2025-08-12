@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Product Page - Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="dashboard">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Dashboard</span>
+      <span class="sidebar-version">v.01</span>
+    </div>
+    <nav>
+      <a href="index.html" class="menu-item"><span class="icon">&#128201;</span> Dashboard</a>
+      <a href="product.html" class="menu-item active"><span class="icon">&#128203;</span> Product</a>
+      <a href="#" class="menu-item"><span class="icon">&#128100;</span> Customers</a>
+      <a href="#" class="menu-item"><span class="icon">&#128176;</span> Income</a>
+      <a href="#" class="menu-item"><span class="icon">&#128640;</span> Promote</a>
+      <a href="#" class="menu-item"><span class="icon">&#10067;</span> Help</a>
+    </nav>
+  </aside>
+  <main>
+    <header class="main-header">
+      Products Overview
+      <a href="index.html" style="float:right;font-size:1rem;color:#6246ea;text-decoration:underline;font-weight:500;margin-right:30px;">&#8592; Back to Dashboard</a>
+    </header>
+    <section class="overview-cards">
+      <div class="card">
+        <div class="card-title">Total Products</div>
+        <div class="card-value">12,240</div>
+        <div class="card-info up">
+          <span>&uarr; 2% this month</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">In Stock</div>
+        <div class="card-value">11,200</div>
+        <div class="card-info up">
+          <span>&uarr; 1% this month</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Out of Stock</div>
+        <div class="card-value">1,040</div>
+        <div class="card-info down">
+          <span>&darr; 0.2% this month</span>
+        </div>
+      </div>
+    </section>
+    <section class="product-table">
+      <div class="table-header">
+        <span class="table-title">All Products</span>
+        <span class="active-members">Categories</span>
+        <input type="text" placeholder="Search products" class="table-search"/>
+        <select class="table-sort">
+          <option>Newest</option>
+          <option>Price (Low to High)</option>
+          <option>Price (High to Low)</option>
+          <option>Name (A-Z)</option>
+          <option>Stock (Low First)</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=facearea&w=48&h=48" alt="Laptop" style="width:32px;height:32px;border-radius:8px;border:1px solid #eee;">
+                <span>Lenovo ThinkPad E14</span>
+              </div>
+            </td>
+            <td>Laptop</td>
+            <td>$799</td>
+            <td>23</td>
+            <td><span class="status active">Active</span></td>
+            <td>Business laptop, Intel i5, 8GB RAM, 512GB SSD</td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="https://images.unsplash.com/photo-1526178613658-3fd4cbd90b29?auto=format&fit=facearea&w=48&h=48" alt="Mouse" style="width:32px;height:32px;border-radius:8px;border:1px solid #eee;">
+                <span>Logitech MX Master 3S</span>
+              </div>
+            </td>
+            <td>Accessory</td>
+            <td>$99</td>
+            <td>320</td>
+            <td><span class="status active">Active</span></td>
+            <td>Ergonomic wireless mouse, programmable buttons</td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=facearea&w=48&h=48" alt="Monitor" style="width:32px;height:32px;border-radius:8px;border:1px solid #eee;">
+                <span>Dell 27" 4K Monitor</span>
+              </div>
+            </td>
+            <td>Monitor</td>
+            <td>$399</td>
+            <td>0</td>
+            <td><span class="status inactive">Out of Stock</span></td>
+            <td>27-inch 4K, IPS, USB-C</td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=facearea&w=48&h=48" alt="Phone" style="width:32px;height:32px;border-radius:8px;border:1px solid #eee;">
+                <span>Apple iPhone 14 Pro</span>
+              </div>
+            </td>
+            <td>Smartphone</td>
+            <td>$999</td>
+            <td>35</td>
+            <td><span class="status active">Active</span></td>
+            <td>6GB, 256GB, 48MP Camera, FaceID</td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="https://images.unsplash.com/photo-1470259078422-826894b933aa?auto=format&fit=facearea&w=48&h=48" alt="Headphone" style="width:32px;height:32px;border-radius:8px;border:1px solid #eee;">
+                <span>Sony WH-1000XM5</span>
+              </div>
+            </td>
+            <td>Headphone</td>
+            <td>$379</td>
+            <td>80</td>
+            <td><span class="status active">Active</span></td>
+            <td>Wireless, ANC, 30h battery</td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="https://images.unsplash.com/photo-1503602610651-3a70d4ecfc0b?auto=format&fit=facearea&w=48&h=48" alt="Tablet" style="width:32px;height:32px;border-radius:8px;border:1px solid #eee;">
+                <span>Xiaomi Pad 5</span>
+              </div>
+            </td>
+            <td>Tablet</td>
+            <td>$319</td>
+            <td>17</td>
+            <td><span class="status active">Active</span></td>
+            <td>11" display, Snapdragon, 6GB/128GB</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
