@@ -3,7 +3,7 @@
 ![Dashboard Example](image.png)
 
 ## 🚀 Features
-
+![Dashboard Example](insert.png)
 - **Pixel-perfect Design** ตรงตามภาพตัวอย่าง
 - Layout, สี, ฟอนต์, spacing, icon กลมกลืนในทุกหน้า
 - หน้า dashboard, product, insert-product ฟังก์ชัน/ดีไซน์เหมือนจริง
@@ -14,7 +14,8 @@
 
 ## 🖥️ Preview
 
-ดูหน้าตา dashboard ได้จากภาพด้านบน (image.jpg)  
+ 
+
 - Sidebar: เมนูพร้อมไอคอน, active สีตรงแบบ
 - Overview cards: สรุปข้อมูลสำคัญ
 - Table: รายการ, filter, sort ชัดเจน
